@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { people, initials } from '../data/people.js';
+import { people, initials, groupIntros } from '../data/people.js';
 import { url } from '../lib/url.js';
 const groups = [...new Set(people.map((p) => p.group))];
 ---
@@ -11,6 +11,7 @@ const groups = [...new Set(people.map((p) => p.group))];
       {groups.map((g) => (
         <div class="people-group reveal">
           <h2>{g}</h2>
+          {groupIntros[g] && <p class="group-intro">{groupIntros[g]}</p>}
           <div class="people">
             {people.filter((p) => p.group === g).map((p) => (
               <a class="person" href={p.page}>
