@@ -13,12 +13,21 @@ const groups = [...new Set(people.map((p) => p.group))];
           <h2>{g}</h2>
           {groupIntros[g] && <p class="group-intro">{groupIntros[g]}</p>}
           <div class="people">
-            {people.filter((p) => p.group === g).map((p) => (
-              <a class="person" href={p.page}>
-                <span class="photo">{p.photo ? <img src={url(p.photo)} alt={`Portrait of ${p.name}`} width="480" height="320" loading="lazy" /> : initials(p.name)}</span>
-                <span class="txt"><b>{p.name}</b><span>{p.role}</span><span class="go">Profile on uni.lu ↗</span></span>
-              </a>
-            ))}
+            {people.filter((p) => p.group === g).map((p) => {
+              const Tag = p.page ? 'a' : 'div';
+              return (
+                <Tag class="person" href={p.page}>
+                  <span class="photo">{p.photo ? <img src={url(p.photo)} alt={`Portrait of ${p.name}`} width="480" height="320" loading="lazy" /> : initials(p.name)}</span>
+                  <span class="txt">
+                    <b>{p.name}</b>
+                    {p.role && <span>{p.role}</span>}
+                    {p.from && <span>{p.from}</span>}
+                    {p.visit && <span class="visit">Visit: {p.visit}</span>}
+                    {p.page && <span class="go">{p.page.includes('uni.lu') ? 'Profile on uni.lu ↗' : 'Profile ↗'}</span>}
+                  </span>
+                </Tag>
+              );
+            })}
           </div>
         </div>
       ))}
