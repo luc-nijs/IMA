@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { funded, other, previous } from '../data/projects.js';
-const months = (m) => (m % 12 === 0 ? `${m / 12} years` : `${m} months`);
+import { url } from '../lib/url.js';
+const months = (m) => (m === 12 ? '1 year' : m % 12 === 0 ? `${m / 12} years` : `${m} months`);
 const topics = [
   ['Embodied music pedagogy', 'The role of the body and movement in teaching and learning music.'],
   ['Early childhood music education', 'How young children learn music, and learn to play an instrument.'],
@@ -31,32 +32,19 @@ const topics = [
       ].map((g) => (
         <div id={g.id} class="pgroup">
           <div class="head reveal"><h2>{g.title}</h2><p>{g.intro}</p></div>
-          <div class="plist">
-            {g.list.map((p) => (
-              <article class="pitem reveal" id={p.name.toLowerCase()}>
-                <div>
-                  <p class="meta">{p.tag}</p>
-                  <h3>{p.name}</h3>
-                  {(p.start || p.funding) && (
-                    <dl>
-                      {p.start && <><dt>Start</dt><dd>{p.start}</dd></>}
-                      {p.months && <><dt>Duration</dt><dd>{months(p.months)}</dd></>}
-                      {p.funding && <><dt>Funding</dt><dd>{p.funding}</dd></>}
-                    </dl>
-                  )}
-                </div>
-                <div>
-                  <h4>{p.title}</h4>
-                  <p class="about">{p.about}</p>
-                  {(p.site || p.unilu) && (
-                    <p class="links">
-                      {p.site && <a class="link" href={p.site}>Project website ↗</a>}
-                      {p.unilu && <a class="link" href={p.unilu}>On uni.lu ↗</a>}
-                    </p>
-                  )}
-                </div>
-              </article>
-            ))}
+          <div class="projects pics">
+            {g.list.map((p) => {
+              const href = p.site || p.unilu;
+              const Tag = href ? 'a' : 'div';
+              return (
+                <Tag class="proj reveal" id={p.name.toLowerCase()} href={href}>
+                  <span class={`pic${p.fit === 'contain' ? ' logo' : ''}`}>{p.img && <img src={url(p.img)} alt="" loading="lazy" />}</span>
+                  <small>{p.tag}</small><b>{p.name}</b><p>{p.short}</p>
+                  {p.start && <p class="when">From {p.start}{p.months && ` · ${months(p.months)}`}</p>}
+                  {href && <span class="go" aria-hidden="true">↗</span>}
+                </Tag>
+              );
+            })}
           </div>
         </div>
       ))}
